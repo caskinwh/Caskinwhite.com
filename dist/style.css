@@ -78,7 +78,104 @@ h1 em, h2 em { color: var(--ocean); font-weight: inherit; }
 
 .photo { overflow: hidden; border-radius: .25rem; background: var(--line); }
 .photo img { display: block; width: 100%; height: auto; }
-.portrait { width: min(68%, 28rem); margin-inline: auto; }
+.home .page { width: min(100% - 3rem, 66rem); }
+.home-opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 4rem);
+  padding-block: clamp(2rem, 6vw, 4rem);
+}
+.home-opening .intro { padding-block: 0; }
+.home-opening .greeting { font-size: clamp(4rem, 9.5vw, 7.6rem); }
+.home-opening .intro p { max-width: 28rem; }
+.home-shortcuts { flex-wrap: wrap; margin-top: 1.65rem; }
+.home-shortcuts a, .home-feature-link { font-weight: 650; text-decoration: underline; }
+.home-shortcuts a:first-child { color: var(--ocean); }
+.home-portrait { align-self: center; }
+.portrait-panel {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  border-radius: .25rem;
+  background:
+    radial-gradient(ellipse at 78% 24%, #f6dcaf 0%, transparent 52%),
+    linear-gradient(148deg, #afc6d5 10%, #e5e6d8 69%, #a9ac90);
+}
+.portrait-panel img {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 8%;
+  width: 82%;
+  height: auto;
+  clip-path: polygon(
+    50.56% 17.81%, 50.97% 15.52%, 53.19% 14.06%, 56.67% 13.02%,
+    60.00% 13.44%, 62.92% 13.13%, 66.53% 14.17%, 68.75% 15.94%,
+    69.72% 18.44%, 71.53% 20.73%, 71.67% 22.50%, 70.69% 23.75%,
+    69.58% 25.00%, 68.33% 25.21%, 68.33% 26.98%, 67.08% 28.54%,
+    66.25% 28.75%, 64.31% 33.65%, 64.58% 35.83%, 66.94% 37.40%,
+    70.42% 40.31%, 73.19% 40.83%, 76.53% 43.13%, 79.31% 46.35%,
+    79.44% 48.96%, 80.00% 52.29%, 80.69% 56.98%, 79.44% 61.15%,
+    77.78% 64.79%, 74.86% 68.44%, 72.22% 70.94%, 68.89% 70.94%,
+    68.61% 74.48%, 69.44% 80.31%, 69.17% 82.81%, 66.94% 84.17%,
+    68.06% 89.27%, 69.58% 94.90%, 70.28% 100.00%, 24.31% 100.00%,
+    25.83% 92.40%, 27.50% 86.67%, 28.75% 82.92%, 29.03% 78.96%,
+    28.47% 76.88%, 23.06% 74.69%, 23.61% 73.23%, 26.39% 68.96%,
+    27.64% 65.63%, 25.00% 64.79%, 23.33% 62.29%, 23.19% 57.71%,
+    24.44% 53.02%, 25.83% 48.85%, 29.03% 43.96%, 31.25% 40.21%,
+    34.86% 37.60%, 40.69% 35.83%, 45.00% 35.00%, 48.47% 35.00%,
+    51.39% 33.13%, 51.81% 28.44%, 50.28% 28.13%, 48.89% 26.35%,
+    48.61% 24.79%, 47.50% 23.02%, 48.06% 21.35%, 50.14% 19.58%
+  );
+}
+.home-portrait figcaption {
+  margin-top: .65rem;
+  color: var(--muted);
+  font-size: .875rem;
+  text-align: right;
+}
+.home-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 4vw, 4rem);
+}
+.home-feature {
+  min-width: 0;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.home-feature h2 { font-size: clamp(3rem, 6vw, 5rem); }
+.home-notes, .home-projects { margin: 1rem 0; padding: 0; }
+.home-notes > div { padding-block: .65rem; }
+.home-notes dt { font-weight: 700; }
+.home-notes dd {
+  max-width: 25rem;
+  margin: .2rem 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.home-projects { list-style: none; }
+.home-projects li + li { border-top: 1px solid var(--line); }
+.home-projects a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem .75rem;
+  padding-block: .7rem;
+  font-weight: 650;
+}
+.home-projects small { color: var(--muted); font-size: .875rem; font-weight: 400; }
+.home-feature-link { display: inline-block; color: var(--ocean); }
+.home .story { max-width: 50rem; margin-inline: auto; }
+
+@media (max-width: 700px) {
+  .home-opening, .home-features { grid-template-columns: minmax(0, 1fr); }
+  .home-opening { gap: 1.75rem; }
+  .home-opening .greeting { font-size: clamp(3.2rem, 12vw, 5.4rem); }
+  .home-portrait { width: min(100%, 25rem); margin-inline: auto; }
+}
 .outreach-photos {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -157,7 +254,7 @@ h1 em, h2 em { color: var(--ocean); font-weight: inherit; }
 .footer nav a { text-decoration: underline; }
 
 @media (max-width: 530px) {
-  .page { width: calc(100% - 2rem); }
+  .page, .home .page { width: calc(100% - 2rem); }
   .header { min-height: 4rem; }
   .header nav { justify-content: flex-end; flex-wrap: wrap; }
 }
